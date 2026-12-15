@@ -1,7 +1,15 @@
 ---
 import BaseLayout from "../components/BaseLayout.astro";
 import ProfileAvatar from "../components/ProfileAvatar.astro";
-import { featuredProjects, hasProjectsIndex } from "../data/projects";
+import Exhibit from "../components/Exhibit.astro";
+import PostList from "../components/PostList.astro";
+import { latest } from "../data/feeds";
+import { mainProject, otherProjects } from "../data/projects";
+
+const [articles, talks] = await Promise.all([
+  latest("https://nibutan.hatenablog.com/rss", "nibutan.hatenablog.com", 5),
+  latest("https://www.docswell.com/user/nibuno/feed", "www.docswell.com", 3),
+]);
 ---
 
 <BaseLayout>
@@ -18,109 +26,38 @@ import { featuredProjects, hasProjectsIndex } from "../data/projects";
         </div>
 
         <div class="intro-copy">
-          <p>
-            Pythonを軸にWebアプリケーション開発をしています。<br />
-            バックエンドだけに留まらず、フロントエンドやインフラなどプロダクト開発に必要なところはマルチスタックに携わります。<br />
-            個人では日々使う小さなツールをつくったり、学んだことをブログに書いたり、発表したりしています。
-          </p>
+          <p>ビープラウドで、PythonとDjangoを中心にWebアプリケーションを開発しています。</p>
+          <p>以前はねじの専門商社で、チラシを作ったり、カタログを校正したりしていました。独学でPHPを覚えて社内ポータルサイトを作り直したのが、<a href="/resume/">エンジニアになったきっかけ</a>です。</p>
+          <p>個人では、Slackの絵文字を作る<a href="/projects/emoemo/">emoemo</a>を開発しています。</p>
         </div>
       </div>
 
-      <a class="intro-link" href="#projects">つくったものを見る ↓</a>
+      <a class="intro-link" href="#projects">作ったものを見る ↓</a>
     </section>
 
-    <section class="section" id="projects" aria-labelledby="projects-heading">
-      <div class="section-heading">
-        <h2 id="projects-heading">つくったもの</h2>
+    <section class="section" id="projects" aria-labelledby="emoemo-heading">
+      <div class="lead-work">
+        <h2 id="emoemo-heading"><a href="/projects/emoemo/">{mainProject.name}</a></h2>
+        <p>{mainProject.summary}</p>
+        <Exhibit slug={mainProject.slug} />
+        <p class="lead-links">
+          <a class="button" href={mainProject.links[0].href} target="_blank" rel="noreferrer">emoemoを使う ↗</a>
+          <a href="/projects/emoemo/">作った経緯</a>
+        </p>
       </div>
-
-      <ol class="project-list">
-        {
-          featuredProjects.map((project) => (
-            <li class="project">
-              <h3>
-                <a class="project-title-link" href={`/projects/${project.slug}/`}>
-                  {project.title}
-                </a>
-              </h3>
-              <p class="project-description">{project.summary}</p>
-              <div class="project-links">
-                <a class="project-link" href={`/projects/${project.slug}/`}>
-                  詳しく見る →
-                </a>
-                {project.links.filter((link) => link.showOnHome).map((link) => (
-                  <a
-                    class="project-link"
-                    href={link.href}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {link.label} ↗
-                  </a>
-                ))}
-              </div>
-            </li>
-          ))
-        }
-      </ol>
-
-      {
-        hasProjectsIndex && (
-          <p class="section-links">
-            <a href="/projects/">つくったものをすべて見る →</a>
-          </p>
-        )
-      }
-    </section>
-
-    <section class="section" id="writing" aria-labelledby="writing-heading">
-      <div class="section-heading">
-        <h2 id="writing-heading">書いたもの・話したもの</h2>
-      </div>
-
-      <ul class="links-list">
-        <li>
-          <a
-            class="profile-link"
-            href="https://www.docswell.com/s/nibuno/KMQYNG-2026-08-02-062049"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <span class="link-meta">2026.08 · 発表</span>
-            <span class="link-description">迷いながらも歩んできた — 異業種からエンジニアへ転職した後の試行錯誤</span>
-            <span class="link-arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
-        <li>
-          <a
-            class="profile-link"
-            href="https://nibutan.hatenablog.com/entry/2026/08/09/125843"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <span class="link-meta">2026.08 · 記事</span>
-            <span class="link-description">Matzの影響を受けてAOTコンパイラをPythonで作ってみたよ</span>
-            <span class="link-arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
-        <li>
-          <a
-            class="profile-link"
-            href="https://www.docswell.com/s/nibuno/ZX26L4-2026-06-21-115036"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <span class="link-meta">2026.06 · 発表</span>
-            <span class="link-description">Pythonで「俺」を表現する — Python + WebAssembly + Canvasでクリエイティブコーディング</span>
-            <span class="link-arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
+      <h2 class="others-heading">他に作ったもの</h2>
+      <ul class="others">
+        {otherProjects.map((p) => <li><a href={`/projects/${p.slug}/`}>{p.name}</a><span>{p.tagline}</span></li>)}
       </ul>
+    </section>
 
-      <nav class="section-links" aria-label="ブログと発表資料の一覧">
-        <a href="https://nibutan.hatenablog.com/" target="_blank" rel="noreferrer">ブログを読む ↗</a>
-        <a href="https://www.docswell.com/user/nibuno" target="_blank" rel="noreferrer">発表資料をすべて見る ↗</a>
-      </nav>
+    <section class="section" id="writing" aria-labelledby="blog-heading">
+      <h2 id="blog-heading">ブログ</h2>
+      <PostList posts={articles} />
+      <p class="section-links"><a href="https://nibutan.hatenablog.com/" target="_blank" rel="noreferrer">take IT easyを読む ↗</a></p>
+      <h2 class="others-heading">発表資料</h2>
+      <PostList posts={talks} />
+      <p class="section-links"><a href="https://www.docswell.com/user/nibuno" target="_blank" rel="noreferrer">Docswellで見る ↗</a></p>
     </section>
 
     <section class="section" id="career" aria-labelledby="career-heading">
@@ -163,7 +100,7 @@ import { featuredProjects, hasProjectsIndex } from "../data/projects";
       </ol>
 
       <p class="section-links">
-        <a href="/resume/">詳しく見る →</a>
+        <a href="/resume/">経歴を詳しく見る</a>
       </p>
     </section>
   </main>

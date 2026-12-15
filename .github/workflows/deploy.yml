@@ -3,6 +3,10 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main, master]
+  # ブログと発表資料のRSSを取り込むため、毎朝6:17（日本時間）に作り直す。
+  # リポジトリに60日動きがないとGitHubが止めるので、そのときはActionsの画面で有効にし直す
+  schedule:
+    - cron: "17 21 * * *"
   workflow_dispatch:
 
 permissions:

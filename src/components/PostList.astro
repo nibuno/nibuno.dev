@@ -1,0 +1,9 @@
+---
+import { isoDate, ymd, type Post } from "../data/feeds";
+interface Props { posts: Post[] }
+---
+<ul class="posts">
+  {Astro.props.posts.map((p) => (
+    <li><time datetime={isoDate(p.date)}>{ymd(p.date)}</time><a href={p.href} target="_blank" rel="noreferrer">{p.title}</a></li>
+  ))}
+</ul>

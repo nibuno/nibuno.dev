@@ -1,0 +1,83 @@
+---
+/** 作品が実際に作るものを見せる。触ると動く */
+import ProjectImage from "./ProjectImage.astro";
+interface Props { slug: string }
+const { slug } = Astro.props;
+const emoji = ["わーい", "お願いします", "最高", "ねむい", "チラッ", "助けて"];
+---
+{slug === "emoemo" && (
+  <div class="exhibit">
+    <div class="ex-emoji">
+      {emoji.map((word, i) => (
+        <button type="button" data-emoji={i} aria-pressed="false" aria-label={`「${word}」の絵文字を動かす`}>
+          <img src={`/images/projects/emo${i}.png`} alt="" width="128" height="128" data-still={`/images/projects/emo${i}.png`} data-move={`/images/projects/emo${i}.gif`} />
+        </button>
+      ))}
+    </div>
+    <p class="ex-note">触ると動きます</p>
+  </div>
+)}
+{slug === "simple-er" && (
+  <div class="exhibit ex-er" data-er>
+    <div class="ex-er-stage">
+      <img src="/images/projects/er-before.webp" alt="4つのテーブルがばらばらに置かれたER図" width="1360" height="884" />
+      <img class="after" src="/images/projects/er-after.webp" alt="" width="1360" height="884" />
+    </div>
+    <button type="button" aria-pressed="false">整頓</button>
+  </div>
+)}
+{slug === "shisan" && (
+  <div class="exhibit"><ProjectImage screenshot={{ src: "/images/projects/shisan.webp", alt: "8か月分の資産の推移を示す折れ線グラフ（金額はサンプル）", width: 1360, height: 380 }} /></div>
+)}
+{slug === "simple-canvas" && (
+  <div class="exhibit"><ProjectImage screenshot={{ src: "/images/projects/canvas.webp", alt: "注文から通知までの構成図。Workerの箱に、再試行についてのメモが付いている", width: 1360, height: 932 }} /></div>
+)}
+{slug === "django-ninja-ulid" && (
+  <pre class="exhibit ex-code"><code>{`class Identifier(Schema):
+    id: ApiULID
+
+# 受け取る  {"id": "01arz3ndektsv4rrffq69g5fav"}
+# 返す      {"id": "01ARZ3NDEKTSV4RRFFQ69G5FAV"}`}</code></pre>
+)}
+<script>
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  // 画面に入ったとき、左から1つずつ一度だけ動かす
+  document.querySelectorAll<HTMLElement>(".ex-emoji").forEach((row) => {
+    if (still.matches) return;
+    const imgs = [...row.querySelectorAll("img")];
+    let touched = false;
+    row.addEventListener("pointerdown", () => { touched = true; });
+    const seen = new IntersectionObserver(async ([e]) => {
+      if (!e.isIntersecting) return;
+      seen.disconnect();
+      for (const img of imgs) {
+        if (touched) return;
+        const pressed = () => img.closest("button")!.getAttribute("aria-pressed") === "true" || img.matches(":hover");
+        if (pressed()) continue;
+        img.src = img.dataset.move!;
+        await new Promise((r) => setTimeout(r, 1400));
+        if (!pressed()) img.src = img.dataset.still!;
+      }
+    }, { threshold: 0.8 });
+    seen.observe(row);
+  });
+  document.querySelectorAll<HTMLButtonElement>("[data-emoji]").forEach((b) => {
+    const img = b.querySelector("img")!;
+    let pinned = false;
+    const play = (on: boolean) => { const src = on ? img.dataset.move! : img.dataset.still!; if (!img.src.endsWith(src.replace(/^\.+/, ""))) img.src = src; };
+    b.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse" && !still.matches) play(true); });
+    b.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse" && !pinned) play(false); });
+    b.addEventListener("click", () => { pinned = !pinned; b.setAttribute("aria-pressed", String(pinned)); play(pinned); });
+  });
+  document.querySelectorAll<HTMLElement>("[data-er]").forEach((el) => {
+    const b = el.querySelector("button")!;
+    const [before, after] = el.querySelectorAll("img");
+    b.addEventListener("click", () => {
+      const on = el.classList.toggle("is-tidy");
+      b.setAttribute("aria-pressed", String(on));
+      b.textContent = on ? "元に戻す" : "整頓";
+      before.alt = on ? "" : "4つのテーブルがばらばらに置かれたER図";
+      after.alt = on ? "参照の順にテーブルが揃ったER図" : "";
+    });
+  });
+</script>
