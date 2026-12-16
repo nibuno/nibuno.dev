@@ -9,10 +9,11 @@ const { screenshot } = Astro.props;
   type="button"
   class="image-zoom-trigger"
   data-image-zoom
-  data-src={screenshot.src}
-  data-alt={screenshot.alt}
   aria-label="画像を拡大"
   aria-haspopup="dialog"
 >
-  <img src={screenshot.src} alt={screenshot.alt} width={screenshot.width} height={screenshot.height} loading="lazy" />
+  <picture>
+    {screenshot.phone && <source media="(max-width: 34rem)" srcset={screenshot.phone.src} width={screenshot.phone.width} height={screenshot.phone.height} />}
+    <img src={screenshot.src} alt={screenshot.alt} width={screenshot.width} height={screenshot.height} loading="lazy" />
+  </picture>
 </button>

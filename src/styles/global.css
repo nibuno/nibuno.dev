@@ -749,10 +749,10 @@ h1, h2, h3, p.detail-lead {
 @media (max-width: 46rem) { p, p.detail-lead { word-break: normal !important; text-wrap: pretty !important; } }
 .exhibit { margin: 1.6rem 0 0.7rem; }
 .detail-header + .exhibit { margin-top: 3rem; }
-.ex-emoji { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.5rem; margin-inline: -0.4rem; }
-.ex-emoji button { padding: 0.4rem; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ex-emoji { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; }
+.ex-emoji button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .ex-emoji img { width: 100%; height: auto; }
-.image-zoom-trigger img, .ex-er-stage { width: 100%; height: auto; border: 1px solid var(--color-rule); border-radius: 2px; }
+.image-zoom-trigger img, .screen img, .ex-er-stage { width: 100%; height: auto; border: 1px solid var(--color-rule); border-radius: 2px; }
 .ex-er { position: relative; }
 .ex-er-stage { display: grid; overflow: hidden; background: #f4f6f3; }
 .ex-er-stage img { grid-area: 1 / 1; width: 100%; height: auto; transition: opacity 260ms var(--ease-standard); }
@@ -761,11 +761,12 @@ h1, h2, h3, p.detail-lead {
 .ex-er.is-tidy img:first-child { opacity: 0; }
 .ex-er > button { display: block; min-width: 6.5rem; min-height: 2.75rem; margin-top: 0.75rem; padding: 0 1.2rem; border: 1px solid var(--color-text); border-radius: 4px; background: none; color: var(--color-text); font: inherit; font-size: var(--font-size-small); cursor: pointer; }
 .ex-er > button:hover { background: var(--color-text); color: var(--color-page); }
-.ex-note { margin: 0.4rem 0 0; color: var(--color-muted); font-size: var(--font-size-small); }
+.detail-section .ex-note { margin: 0.75rem 0 0; color: var(--color-muted); font-size: var(--font-size-small); }
 #projects .section-heading { margin-bottom: 2.4rem; }
 .ex-er > button:active { transform: translateY(1px); }
 .ex-code { overflow-x: auto; padding: 1.1rem 1.25rem; border: 1px solid var(--color-rule); border-radius: 2px; font: 0.875rem/1.75 ui-monospace, Menlo, monospace; letter-spacing: 0; white-space: pre; }
-.detail-screen { margin-top: 2rem; }
+.screen { display: block; margin-top: 1.6rem; }
+.screen img { display: block; }
 .detail-tech { margin: 4rem 0 0; color: var(--color-muted); font-size: var(--font-size-small); }
 .detail-section { margin-top: 3.6rem; }
 .detail-section h2 { margin-bottom: 0.8rem; }
@@ -780,9 +781,6 @@ h1, h2, h3, p.detail-lead {
 .lead-work h2 { margin: 0 0 0.35rem; font-size: var(--font-size-title); line-height: 1.4; letter-spacing: 0; }
 .lead-work h2 a { text-decoration: none; }
 .lead-work > p { margin: 0; color: var(--color-copy); }
-.lead-work .ex-emoji { gap: 1rem; margin-block: 2.5rem 1rem; }
-.lead-work .ex-emoji button { padding: 0; }
-@media (min-width: 60rem) { .lead-work .ex-emoji { width: 54rem; margin-inline: -5.75rem; } }
 .lead-work .lead-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1.5rem; font-size: var(--font-size-small); }
 .button { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.25rem; border-radius: 4px; background: var(--color-text); color: var(--color-page); text-decoration: none; }
 .button:hover { color: var(--color-page); background: var(--color-accent); }
@@ -795,11 +793,10 @@ h1, h2, h3, p.detail-lead {
 .posts li { display: grid; grid-template-columns: 6.5rem 1fr; align-items: baseline; }
 .posts time { font-variant-numeric: tabular-nums; letter-spacing: 0; }
 .index-list { margin-top: 5.5rem; }
-.index-list li + li { margin-top: 2.5rem; }
+.index-list li + li { margin-top: 4.5rem; }
 .index-list h2 { margin: 0; font-size: var(--font-size-base); line-height: 1.9; }
 .index-list p { margin: 0; color: var(--color-copy); }
 @media (max-width: 34rem) {
-  .lead-work .ex-emoji { gap: 1.25rem 1rem; }
   .others li { grid-template-columns: 9.25rem 1fr; }
   .others span { line-height: 1.6; }
   .posts li { grid-template-columns: 1fr; padding-block: 0.35rem; }

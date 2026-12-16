@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../components/BaseLayout.astro";
 import ProfileAvatar from "../components/ProfileAvatar.astro";
-import Exhibit from "../components/Exhibit.astro";
+import ScreenLink from "../components/ScreenLink.astro";
 import PostList from "../components/PostList.astro";
 import { latest } from "../data/feeds";
 import { mainProject, otherProjects } from "../data/projects";
@@ -39,7 +39,7 @@ const [articles, talks] = await Promise.all([
       <div class="lead-work">
         <h2 id="emoemo-heading"><a href="/projects/emoemo/">{mainProject.name}</a></h2>
         <p>{mainProject.summary}</p>
-        <Exhibit slug={mainProject.slug} />
+        {mainProject.screenshot && <ScreenLink screenshot={mainProject.screenshot} href={mainProject.links[0].href} />}
         <p class="lead-links">
           <a class="button" href={mainProject.links[0].href} target="_blank" rel="noreferrer">emoemoを使う ↗</a>
           <a href="/projects/emoemo/">作った経緯</a>

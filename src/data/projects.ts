@@ -1,6 +1,10 @@
 export type Link = { label: string; href: string; primary?: boolean };
 export type Para = string | (string | { label: string; href: string })[];
-export type ProjectScreenshot = { src: string; alt: string; width: number; height: number };
+export type ProjectScreenshot = {
+  src: string; alt: string; width: number; height: number;
+  /** スマホの幅で代わりに出す画像 */
+  phone?: { src: string; width: number; height: number };
+};
 export type Project = {
   slug: string; name: string;
   /** 検索結果とタブに出す、ひとことの説明 */
@@ -15,7 +19,11 @@ export const projects: Project[] = [
     summary: "SlackやDiscordで使う絵文字を、文字から作れます。動かしたり、コマ送りにしたりしてGIFにもできます。",
     stack: "React / TypeScript / Vite / Tailwind CSS / Canvas API / Cloudflare Workers",
     links: [{ label: "使ってみる", href: "https://nibuno.github.io/emoemo/", primary: true }, { label: "GitHub", href: "https://github.com/nibuno/emoemo" }],
-    screenshot: { src: "/images/projects/emoemo.webp", alt: "emoemoの画面。「助けて」と入力し、8種類の動きから「ふるふる」を選んでいる。右側にSlackのライトテーマとダークテーマでの見え方が並ぶ。", width: 1600, height: 1000 },
+    screenshot: {
+      src: "/images/projects/emoemo.webp", width: 1600, height: 1414,
+      alt: "emoemoの画面。「最高」と入力し、8種類の動きから「ぴょんぴょん」を選んでいる。Slackのライトテーマとダークテーマでの見え方も並ぶ。",
+      phone: { src: "/images/projects/emoemo-phone.webp", width: 780, height: 1290 },
+    },
     sections: [
       { heading: "自分でも作ってみたかった", paragraphs: [
         "Slackでは絵文字でリアクションすることが多く、作るアプリも自分で書いてみたくなりました。TypeScriptの勉強も兼ねています。",
@@ -30,6 +38,7 @@ export const projects: Project[] = [
     summary: "ブラウザでER図を描くツールです。線はテーブルを避けて自動で引かれ、配置は「整頓」を押すと揃います。",
     stack: "React / TypeScript / Vite",
     links: [{ label: "使ってみる", href: "https://nibuno.github.io/simple-er/", primary: true }, { label: "GitHub", href: "https://github.com/nibuno/simple-er" }],
+    screenshot: { src: "/images/projects/er-after.webp", width: 1600, height: 1013, alt: "SimpleERの画面。イベント予約の4つのテーブルが、参照の線でつながって並んでいる。" },
     sections: [
       { heading: "線や配置に手間をかけない", paragraphs: [
         "カラムから参照先へドラッグすると、外部キーでつながります。user_idのような名前から、つなぐ候補を探すこともできます。",
@@ -44,6 +53,7 @@ export const projects: Project[] = [
     summary: "住宅購入をきっかけに、家の資産を把握するために作りました。毎日の家計簿は手間なので、月末の残高だけを記録します。",
     stack: "Python / Django / Django Ninja / React / TypeScript",
     links: [{ label: "GitHub", href: "https://github.com/nibuno/shisan", primary: true }],
+    screenshot: { src: "/images/projects/shisan.webp", width: 1600, height: 846, alt: "Shisanの総資産の画面。合計金額、前月との差、銀行とNISAの内訳、名義人ごとの金額が並ぶ（金額はサンプル）。" },
     sections: [
       { heading: "月末に残高を入れるだけ", paragraphs: [
         "銀行口座やNISAの残高を月に一度入力すると、全体の金額と内訳、月ごとの推移が分かります。同じ世帯の人とは、1つの記録を共有できます。" ] },
@@ -71,6 +81,7 @@ export const projects: Project[] = [
     summary: "構成図と、その構成にした理由を一緒に残すためのツールです。Mermaidのflowchartを貼り付けて描き始めることもできます。",
     stack: "React / TypeScript / Vite / SVG",
     links: [{ label: "使ってみる", href: "https://nibuno.github.io/simple-er/canvas/", primary: true }, { label: "GitHub", href: "https://github.com/nibuno/simple-er/tree/main/canvas" }],
+    screenshot: { src: "/images/projects/canvas.webp", width: 1600, height: 1013, alt: "SimpleCanvasの画面。注文から通知までの構成図に、方針と、再試行についてのメモが付いている。" },
     sections: [
       { heading: "図のそばに理由を書く", paragraphs: [
         "図形ごとにメモを付けたり、余白に説明を書いたりできます。開くと「通知処理の設計」のサンプルが入っているので、そのまま触って試せます。" ] },

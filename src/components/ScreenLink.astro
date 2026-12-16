@@ -1,0 +1,12 @@
+---
+import type { ProjectScreenshot } from "../data/projects";
+interface Props { screenshot: ProjectScreenshot; href: string }
+const { screenshot: s, href } = Astro.props;
+const external = href.startsWith("http");
+---
+<a class="screen" href={href} target={external ? "_blank" : undefined} rel={external ? "noreferrer" : undefined}>
+  <picture>
+    {s.phone && <source media="(max-width: 34rem)" srcset={s.phone.src} width={s.phone.width} height={s.phone.height} />}
+    <img src={s.src} alt={s.alt} width={s.width} height={s.height} loading="lazy" />
+  </picture>
+</a>

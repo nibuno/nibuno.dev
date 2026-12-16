@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../../components/BaseLayout.astro";
-import Exhibit from "../../components/Exhibit.astro";
+import ScreenLink from "../../components/ScreenLink.astro";
 import { mainProject, otherProjects } from "../../data/projects";
 
 const title = "作ったもの — Tatsuya Nibuno / nibu";
@@ -23,11 +23,11 @@ const description =
     <div class="lead-work">
       <h2><a href="/projects/emoemo/">{mainProject.name}</a></h2>
       <p>{mainProject.summary}</p>
-      <Exhibit slug={mainProject.slug} />
+      {mainProject.screenshot && <ScreenLink screenshot={mainProject.screenshot} href={mainProject.links[0].href} />}
       <p class="lead-links"><a class="button" href={mainProject.links[0].href} target="_blank" rel="noreferrer">emoemoを使う ↗</a><a href="/projects/emoemo/">作った経緯</a></p>
     </div>
     <ul class="index-list">
-      {otherProjects.map((p) => <li><h2><a href={`/projects/${p.slug}/`}>{p.name}</a></h2><p>{p.summary}</p></li>)}
+      {otherProjects.map((p) => <li><h2><a href={`/projects/${p.slug}/`}>{p.name}</a></h2><p>{p.summary}</p>{p.screenshot && <ScreenLink screenshot={p.screenshot} href={`/projects/${p.slug}/`} />}</li>)}
     </ul>
   </main>
 </BaseLayout>

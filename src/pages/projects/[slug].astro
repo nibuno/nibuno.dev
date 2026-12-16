@@ -22,12 +22,17 @@ const { project } = Astro.props;
           {project.links.map((l) => <a href={l.href} target="_blank" rel="noreferrer">{l.label} ↗</a>)}
         </nav>
       </header>
-      <Exhibit slug={project.slug} />
+      {project.screenshot && project.slug !== "simple-er"
+        ? <div class="exhibit"><ProjectImage screenshot={project.screenshot} /></div>
+        : <Exhibit slug={project.slug} />}
       {project.sections.map((s, i) => (
         <section class="detail-section">
           <h2>{s.heading}</h2>
           {s.paragraphs.map((x) => <p>{typeof x === "string" ? x : x.map((y) => typeof y === "string" ? y : y.href.startsWith("/") ? <a href={y.href}>{y.label}</a> : <a href={y.href} target="_blank" rel="noreferrer">{y.label}</a>)}</p>)}
-          {project.screenshot && i === project.sections.length - 1 && <div class="detail-screen"><ProjectImage screenshot={project.screenshot} /></div>}
+          {project.slug === "emoemo" && i === project.sections.length - 1 && <Exhibit slug="emoemo" />}
+          {project.slug === "shisan" && i === 0 && (
+            <div class="exhibit"><ProjectImage screenshot={{ src: "/images/projects/shisan-chart.webp", width: 1600, height: 913, alt: "資産推移の画面。1月から8月までの総額が折れ線グラフで表示されている（金額はサンプル）。" }} /></div>
+          )}
         </section>
       ))}
       <p class="detail-tech">{project.stack}</p>
@@ -55,8 +60,8 @@ const { project } = Astro.props;
         button.addEventListener("click", () => {
           const thumbnail = button.querySelector("img");
           dialog.style.setProperty("--image-ratio", String(thumbnail ? thumbnail.width / thumbnail.height : 1));
-          fullImage.src = button.dataset.src ?? "";
-          fullImage.alt = button.dataset.alt ?? "";
+          fullImage.src = thumbnail?.currentSrc ?? "";
+          fullImage.alt = thumbnail?.alt ?? "";
           trigger = button;
           previousOverflow = document.body.style.overflow;
           document.body.style.overflow = "hidden";

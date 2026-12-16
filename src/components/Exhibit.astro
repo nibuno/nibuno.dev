@@ -1,6 +1,5 @@
 ---
-/** 作品が実際に作るものを見せる。触ると動く */
-import ProjectImage from "./ProjectImage.astro";
+/** 画面の画像だけでは伝わらないもの。作った絵文字、整頓の前後、コード */
 interface Props { slug: string }
 const { slug } = Astro.props;
 const emoji = ["わーい", "お願いします", "最高", "ねむい", "チラッ", "助けて"];
@@ -20,17 +19,11 @@ const emoji = ["わーい", "お願いします", "最高", "ねむい", "チラ
 {slug === "simple-er" && (
   <div class="exhibit ex-er" data-er>
     <div class="ex-er-stage">
-      <img src="/images/projects/er-before.webp" alt="4つのテーブルがばらばらに置かれたER図" width="1360" height="884" />
-      <img class="after" src="/images/projects/er-after.webp" alt="" width="1360" height="884" />
+      <img src="/images/projects/er-before.webp" alt="4つのテーブルがばらばらに置かれたSimpleERの画面" width="1600" height="1013" />
+      <img class="after" src="/images/projects/er-after.webp" alt="" width="1600" height="1013" />
     </div>
     <button type="button" aria-pressed="false">整頓</button>
   </div>
-)}
-{slug === "shisan" && (
-  <div class="exhibit"><ProjectImage screenshot={{ src: "/images/projects/shisan.webp", alt: "8か月分の資産の推移を示す折れ線グラフ（金額はサンプル）", width: 1360, height: 380 }} /></div>
-)}
-{slug === "simple-canvas" && (
-  <div class="exhibit"><ProjectImage screenshot={{ src: "/images/projects/canvas.webp", alt: "注文から通知までの構成図。Workerの箱に、再試行についてのメモが付いている", width: 1360, height: 932 }} /></div>
 )}
 {slug === "django-ninja-ulid" && (
   <pre class="exhibit ex-code"><code>{`class Identifier(Schema):
@@ -76,8 +69,8 @@ const emoji = ["わーい", "お願いします", "最高", "ねむい", "チラ
       const on = el.classList.toggle("is-tidy");
       b.setAttribute("aria-pressed", String(on));
       b.textContent = on ? "元に戻す" : "整頓";
-      before.alt = on ? "" : "4つのテーブルがばらばらに置かれたER図";
-      after.alt = on ? "参照の順にテーブルが揃ったER図" : "";
+      before.alt = on ? "" : "4つのテーブルがばらばらに置かれたSimpleERの画面";
+      after.alt = on ? "参照の順にテーブルが揃ったSimpleERの画面" : "";
     });
   });
 </script>
