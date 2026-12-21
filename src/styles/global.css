@@ -506,12 +506,12 @@ main,
   display: grid;
   grid-template-columns: 6rem 1fr;
   gap: 1.75rem;
+  align-items: baseline;
   padding-block: 1.35rem 1.5rem;
   border-bottom: 1px solid var(--color-rule);
 }
 
 .career-contribution-list dt {
-  padding-top: 0.1rem;
   color: var(--color-muted);
   font-size: var(--font-size-small);
 }
