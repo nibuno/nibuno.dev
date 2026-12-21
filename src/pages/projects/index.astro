@@ -1,11 +1,11 @@
 ---
 import BaseLayout from "../../components/BaseLayout.astro";
 import ScreenLink from "../../components/ScreenLink.astro";
-import { mainProject, otherProjects } from "../../data/projects";
+import { mainProject, otherProjects, smallProjects } from "../../data/projects";
 
 const title = "作ったもの — Tatsuya Nibuno / nibu";
 const description =
-  "Tatsuya Nibuno（nibu）がこれまでに作ったWebアプリケーション、Mac用ツール、Pythonライブラリの一覧です。";
+  "Tatsuya Nibuno（nibu）がこれまでに作ったWebアプリケーション、Mac用ツール、Pythonライブラリなどの一覧です。";
 ---
 
 <BaseLayout title={title} description={description}>
@@ -26,8 +26,17 @@ const description =
       {mainProject.screenshot && <ScreenLink screenshot={mainProject.screenshot} href={mainProject.links[0].href} />}
       <p class="lead-links"><a class="button" href={mainProject.links[0].href} target="_blank" rel="noreferrer">emoemoを使う ↗</a><a href="/projects/emoemo/">作った経緯</a></p>
     </div>
+    <h2 class="index-heading">他に作ったもの</h2>
     <ul class="index-list">
-      {otherProjects.map((p) => <li><h2><a href={`/projects/${p.slug}/`}>{p.name}</a></h2><p>{p.summary}</p>{p.screenshot && <ScreenLink screenshot={p.screenshot} href={`/projects/${p.slug}/`} />}</li>)}
+      {otherProjects.map((p) => <li><h3><a href={`/projects/${p.slug}/`}>{p.name}</a></h3><p>{p.summary}</p>{p.screenshot && <ScreenLink screenshot={p.screenshot} href={`/projects/${p.slug}/`} />}</li>)}
     </ul>
+    {smallProjects.map((group) => (
+      <section class="small-works">
+        <h2>{group.heading}</h2>
+        <ul>
+          {group.items.map((p) => <li><a href={p.href} target="_blank" rel="noreferrer">{p.name} ↗</a><p>{p.description}</p></li>)}
+        </ul>
+      </section>
+    ))}
   </main>
 </BaseLayout>

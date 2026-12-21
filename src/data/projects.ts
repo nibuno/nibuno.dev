@@ -34,6 +34,24 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "yanakoto", name: "やなこと", tagline: "いやなことを捨てるアプリ",
+    summary: "いやなことを紙に書いて、ごみ箱に捨てたり、燃やしたり、遠くに投げたりできます。捨て方は7種類あります。",
+    stack: "HTML / CSS / JavaScript / three.js / Web Animations API / Web Audio API",
+    links: [{ label: "使ってみる", href: "https://nibuno.github.io/yanakoto/", primary: true }, { label: "GitHub", href: "https://github.com/nibuno/yanakoto" }],
+    screenshot: {
+      src: "/images/projects/yanakoto.webp", width: 1600, height: 1010,
+      alt: "やなことの画面。紙に「金曜17時の「至急」」と書いてあり、右に青いごみ箱、下に「丸めて捨てる」ボタンがある。",
+      phone: { src: "/images/projects/yanakoto-phone.webp", width: 780, height: 1256 },
+    },
+    sections: [
+      { heading: "捨て方を選ぶ", paragraphs: [
+        "ごみ箱、シュレッダー、川、焚き火、海、宇宙、遠投から選べます。捨てた数はどの捨て方でも合わせて数えます。10個ごとに演出が出ます。",
+        "捨てたあとの画面は画像にして共有できます。書いた内容は黒塗りにもできます。" ] },
+      { heading: "書いた内容は残らない", paragraphs: [
+        "書いた内容はどこにも保存しません。ブラウザに残るのは、捨てた数や音のオン・オフなどの設定だけです。" ] },
+    ],
+  },
+  {
     slug: "simple-er", name: "SimpleER", tagline: "ER図エディタ",
     summary: "ブラウザでER図を描くツールです。線はテーブルを避けて自動で引かれ、配置は「整頓」を押すと揃います。",
     stack: "React / TypeScript / Vite",
@@ -104,3 +122,24 @@ export const projects: Project[] = [
 /** トップで大きく見せるのはemoemoだけ */
 export const mainProject = projects[0];
 export const otherProjects = projects.slice(1);
+
+/** 詳細ページは作らず、一覧から直接リンクするもの */
+export type SmallProject = { name: string; description: string; href: string };
+export const smallProjects: { heading: string; items: SmallProject[] }[] = [
+  {
+    heading: "もっと小さなツール",
+    items: [
+      { name: "ひどりん", description: "候補の日付を10個まで選ぶと、その中から1日を適当に決めます。", href: "https://nibuno.github.io/hidorin/" },
+      { name: "縦書きツール", description: "入力した文字を縦書きにします。数字は漢数字にもできます。", href: "https://nibuno.github.io/tategaki/" },
+    ],
+  },
+  {
+    heading: "開発中・試作",
+    items: [
+      { name: "PDF Presenter Pacemaker", description: "PDFで発表する人のためのデスクトップアプリ。時間の進みをうさぎ、スライドの進みをかめで表示します。", href: "https://github.com/nibuno/ppp" },
+      { name: "Paper PDF", description: "技術書のPDFに線や付箋、メモを残せるMac用アプリ。元のPDFは変更しません。", href: "https://github.com/nibuno/paper-pdf" },
+      { name: "Serpentine", description: "型を付けたPythonの一部をCに変換し、実行ファイルにするコンパイラ。", href: "https://github.com/nibuno/serpentine" },
+      { name: "Don’t Grill Me", description: "コーディングエージェントからの質問を、ブラウザの1画面でまとめて答えられるようにするMCPサーバー。", href: "https://github.com/nibuno/dont-grill-me" },
+    ],
+  },
+];

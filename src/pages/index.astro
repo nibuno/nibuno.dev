@@ -26,9 +26,11 @@ const [articles, talks] = await Promise.all([
         </div>
 
         <div class="intro-copy">
-          <p>ビープラウドで、PythonとDjangoを中心にWebアプリケーションを開発しています。</p>
-          <p>以前はねじの専門商社で、チラシを作ったり、カタログを校正したりしていました。独学でPHPを覚えて社内ポータルサイトを作り直したのが、<a href="/resume/">エンジニアになったきっかけ</a>です。</p>
-          <p>個人では、Slackの絵文字を作る<a href="/projects/emoemo/">emoemo</a>を開発しています。</p>
+          <p>
+            Pythonを軸にWebアプリケーション開発をしています。<br />
+            バックエンドだけに留まらず、フロントエンドやインフラなどプロダクト開発に必要なところはマルチスタックに携わります。<br />
+            個人では日々使う小さなツールを作ったり、学んだことをブログに書いたり、発表したりしています。
+          </p>
         </div>
       </div>
 
@@ -49,6 +51,7 @@ const [articles, talks] = await Promise.all([
       <ul class="others">
         {otherProjects.map((p) => <li><a href={`/projects/${p.slug}/`}>{p.name}</a><span>{p.tagline}</span></li>)}
       </ul>
+      <p class="section-links"><a href="/projects/">作ったものをすべて見る</a></p>
     </section>
 
     <section class="section" id="writing" aria-labelledby="blog-heading">

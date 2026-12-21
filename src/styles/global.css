@@ -792,9 +792,10 @@ h1, h2, h3, p.detail-lead {
 .others span, .posts time { color: var(--color-muted); font-size: var(--font-size-small); }
 .posts li { display: grid; grid-template-columns: 6.5rem 1fr; align-items: baseline; }
 .posts time { font-variant-numeric: tabular-nums; letter-spacing: 0; }
-.index-list { margin-top: 5.5rem; }
+.index-heading { margin: 5.5rem 0 0; font-size: var(--font-size-head); font-weight: 620; line-height: 1.5; }
+.index-list { margin-top: 1.6rem; }
 .index-list li + li { margin-top: 4.5rem; }
-.index-list h2 { margin: 0; font-size: var(--font-size-base); line-height: 1.9; }
+.index-list h3 { margin: 0; font-size: var(--font-size-base); line-height: 1.9; }
 .index-list p { margin: 0; color: var(--color-copy); }
 @media (max-width: 34rem) {
   .others li { grid-template-columns: 9.25rem 1fr; }
@@ -802,3 +803,11 @@ h1, h2, h3, p.detail-lead {
   .posts li { grid-template-columns: 1fr; padding-block: 0.35rem; }
   .posts a { padding-block: 0 0.25rem; line-height: 1.6; }
 }
+
+/* ---- 詳細ページのない小さなもの ---- */
+.small-works { margin-top: 5.5rem; }
+.small-works + .small-works { margin-top: 3.5rem; }
+.small-works h2 { margin: 0; font-size: var(--font-size-head); font-weight: 620; line-height: 1.5; }
+.small-works ul { margin: 0.6rem 0 0; padding: 0; list-style: none; }
+.small-works li { padding-block: 0.6rem; }
+.small-works li p { margin: 0; color: var(--color-copy-secondary); font-size: var(--font-size-small); line-height: 1.75; }
